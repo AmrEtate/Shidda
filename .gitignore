@@ -1,0 +1,11 @@
+# Shidda — files that must never be committed.
+local.properties
+*.iml
+.idea/
+.gradle/
+build/
+app/build/
+**/build/
+*.apk
+*.aab
+.DS_Store
