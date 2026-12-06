@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شدّة - Shidda</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_routines">الجداول</string>
+    <string name="nav_stats">الإحصائيات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="phase_placeholder">هذه الشاشة تُبنى في مرحلتها حسب الخطة المعتمدة.</string>
+    <string name="rest_timer_channel">مؤقت الراحة</string>
+    <string name="reminder_channel">تذكيرات التمرين</string>
+</resources>

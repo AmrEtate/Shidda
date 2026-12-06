@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phase 2: FileProvider paths for camera captures. Photos are stored
+     in app-private files/exercise_photos/ and shared with the camera
+     app only through this provider. -->
+<paths>
+    <files-path name="exercise_photos" path="exercise_photos/" />
+</paths>

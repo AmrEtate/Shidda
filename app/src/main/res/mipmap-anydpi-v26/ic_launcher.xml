@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon. Foreground: the supplied logo centred on a solid
+     #121212 background, scaled so the bolt circle stays inside the
+     66dp safe zone. Background: solid #121212 (see colors below). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
