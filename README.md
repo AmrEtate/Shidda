@@ -1,2 +1,1 @@
 # Shidda
-Shidda app
