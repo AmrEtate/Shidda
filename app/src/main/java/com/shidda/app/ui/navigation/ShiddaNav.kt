@@ -22,7 +22,20 @@ sealed class ShiddaDestination(
     data object Settings : ShiddaDestination("settings", com.shidda.app.R.string.nav_settings, Icons.Filled.Settings)
 
     companion object {
-        val all: List<ShiddaDestination> = listOf(Home, Library, Routines, Stats, Settings)
+        /**
+         * FIX (2026-12-06, crash on launch): this MUST stay a getter,
+         * never an eagerly initialised `val`. With a `val`, the list was
+         * built during the static initialisation of ShiddaDestination:
+         * the first access (e.g. `Home.route` in MainActivity) starts
+         * initialising `Home`, which first initialises its superclass,
+         * which builds this list while `Home` is still mid-init — so
+         * `Home` read back as null and `all[0]` was null forever. The
+         * bottom bar then crashed with an NPE on `dest.icon` for the
+         * first tab. A getter builds the list only when accessed, after
+         * every destination object is fully initialised.
+         */
+        val all: List<ShiddaDestination>
+            get() = listOf(Home, Library, Routines, Stats, Settings)
     }
 }
 
