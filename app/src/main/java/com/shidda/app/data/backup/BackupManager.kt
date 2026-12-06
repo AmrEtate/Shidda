@@ -25,7 +25,7 @@ import java.util.zip.ZipOutputStream
 
 /**
  * Phase 8 — full backup / restore through the Storage Access Framework.
- * One ZIP: `metadata.json` + `shidda.db` + `exercise_photos/*`.
+ * One ZIP: `metadata.json` + `shidda.db` + `exercise_photos/` (all photos).
  *
  * Safety guarantees:
  * 1. Room handling (point 1): the database is CLOSED before any file
