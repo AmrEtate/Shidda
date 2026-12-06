@@ -39,6 +39,11 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     init {
         viewModelScope.launch {
+            // `combine` has typed overloads only up to 5 flows — with 9
+            // settings the only form is the vararg one, whose transform
+            // receives the values as one Array (verified against
+            // kotlinx-coroutines 1.8.1). The casts are safe: the order
+            // below is the order of the flows above.
             combine(
                 settings.defaultRestSeconds,
                 settings.autoStartTimer,
@@ -49,20 +54,17 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 settings.reminderMinute,
                 settings.reminderCategories,
                 settings.missedDaysThreshold,
-            ) { rest: Int, auto: Boolean, dark: Boolean,
-                weekStart: ReminderScheduling.WeekStart, remindersOn: Boolean,
-                hour: Int, minute: Int,
-                categories: ReminderScheduling.ReminderCategories, missedDays: Int ->
+            ) { values ->
                 SettingsUiState(
-                    defaultRestSeconds = rest,
-                    autoStartTimer = auto,
-                    darkMode = dark,
-                    weekStart = weekStart,
-                    remindersEnabled = remindersOn,
-                    reminderHour = hour,
-                    reminderMinute = minute,
-                    reminderCategories = categories,
-                    missedDaysThreshold = missedDays,
+                    defaultRestSeconds = values[0] as Int,
+                    autoStartTimer = values[1] as Boolean,
+                    darkMode = values[2] as Boolean,
+                    weekStart = values[3] as ReminderScheduling.WeekStart,
+                    remindersEnabled = values[4] as Boolean,
+                    reminderHour = values[5] as Int,
+                    reminderMinute = values[6] as Int,
+                    reminderCategories = values[7] as ReminderScheduling.ReminderCategories,
+                    missedDaysThreshold = values[8] as Int,
                     isLoading = false,
                 )
             }.collect { _state.value = it }
