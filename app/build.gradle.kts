@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
@@ -70,9 +71,9 @@ android {
         compose = true
         buildConfig = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.7.5"
-    }
+    // composeOptions.kotlinCompilerExtensionVersion removed: the
+    // Compose Compiler plugin (above) now manages the compiler
+    // version, and the old 1.7.5 pin is incompatible with Kotlin 2.0.
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
