@@ -108,6 +108,10 @@ dependencies {
     // WorkManager for scheduled / missed-workout reminders (Phase 7).
     implementation("androidx.work:work-runtime-ktx:2.9.0")
 
+    // Explicit coroutines (was transitive only): guarantees the modern
+    // multi-flow `combine` overloads used by SettingsViewModel.
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
     // Coil for exercise photos stored locally (Phase 2).
     implementation("io.coil-kt:coil-compose:2.7.0")
 

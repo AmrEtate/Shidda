@@ -37,7 +37,8 @@ fun ProgressChart(
     unit: String,
 ) {
     val textMeasurer = rememberTextMeasurer()
-    val textStyle = MaterialTheme.typography.bodySmall.toSpanStyle()
+    // drawText's `style` takes a TextStyle (not a SpanStyle).
+    val textStyle = MaterialTheme.typography.bodySmall
     val primary = MaterialTheme.colorScheme.primary
     val onSurface = MaterialTheme.colorScheme.onSurface
     val dateFormat = SimpleDateFormat("d/M", Locale("ar", "EG"))
@@ -86,7 +87,7 @@ fun ProgressChart(
                 else leftPad + plotWidth * index / (points.size - 1)
 
             fun yFor(value: Double): Float =
-                topPad + plotHeight * (1 - (value - minValue) / range)
+                (topPad + plotHeight * (1 - (value - minValue) / range)).toFloat()
 
             // Baseline.
             drawLine(

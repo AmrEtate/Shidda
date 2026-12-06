@@ -36,7 +36,7 @@ import com.shidda.app.ui.library.EquipmentViewModel
 import com.shidda.app.ui.library.ExerciseDetailScreen
 import com.shidda.app.ui.library.ExerciseEditorScreen
 import com.shidda.app.ui.library.ExerciseEditorViewModel
-import com.shidda.app.ui.library.LibraryRoutes
+import com.shidda.app.ui.navigation.LibraryRoutes
 import com.shidda.app.ui.home.HomeScreen
 import com.shidda.app.ui.home.HomeViewModel
 import com.shidda.app.ui.library.LibraryScreen

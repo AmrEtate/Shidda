@@ -49,7 +49,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                 settings.reminderMinute,
                 settings.reminderCategories,
                 settings.missedDaysThreshold,
-            ) { rest, auto, dark, weekStart, remindersOn, hour, minute, categories, missedDays ->
+            ) { rest: Int, auto: Boolean, dark: Boolean,
+                weekStart: ReminderScheduling.WeekStart, remindersOn: Boolean,
+                hour: Int, minute: Int,
+                categories: ReminderScheduling.ReminderCategories, missedDays: Int ->
                 SettingsUiState(
                     defaultRestSeconds = rest,
                     autoStartTimer = auto,
